@@ -1,85 +1,96 @@
 <p align="center"><b>简体中文</b> | <a href="./README_en.md">English</a></p>
 
-# 📄 HTML to PDF Skill
+# html-to-pdf
 
-> CodeBuddy Skill — 生成杂志级排版的 HTML 文章，适配 A4 PDF 导出和 KM 富文本编辑器粘贴。
+一句话说明：这个 Skill 帮你把文章、报告或知识库内容排成适合 A4 PDF 导出和 KM 富文本粘贴的 HTML 页面。
 
-## ✨ 功能特性
+## 这个版本能做什么
 
-- 🎨 **内联样式组件库** — 10+ 种开箱即用的 HTML 组件（引用块、三栏卡片、时间线、统计数字等）
-- 📐 **A4 优化排版** — 760px 黄金宽度，自动分页控制
-- 🎯 **KM 兼容** — 纯内联样式，直接粘贴到 KM 富文本编辑器无损显示
-- 🖨️ **一键导出 PDF** — 支持浏览器打印和 Puppeteer 自动化导出
-- 🌈 **设计色彩体系** — 5 种品牌色 + 完整的文字色阶规范
+- 生成带内联样式的 HTML 文章，适配 KM 富文本编辑器粘贴。
+- 提供引用块、卡片、表格、流程、统计数字、时间线等常用排版组件。
+- 使用固定阅读宽度和 A4 打印规则，减少导出 PDF 时的错位。
+- 支持浏览器手动打印为 PDF，也支持 Puppeteer 脚本批量导出。
+- 提供色彩体系和排查指南，帮助保持视觉一致。
 
-## 📁 项目结构
+## 适合谁
 
-```
-html-to-pdf/
-├── SKILL.md              # Skill 主配置（触发词、核心规则、工作流）
-├── assets/
-│   └── template.html     # HTML 基础模板
-├── references/
-│   ├── components.md     # 组件库速查手册
-│   ├── color-system.md   # 色彩体系规范
-│   └── troubleshooting.md # 常见问题排查
-└── scripts/
-    └── html2pdf.js       # Puppeteer PDF 导出脚本
-```
+- 需要把长文、复盘、报告或知识库文章做成更好读版式的人。
+- 需要把 HTML 粘贴到 KM 富文本编辑器，同时尽量保留样式的人。
+- 想快速生成可打印 PDF，但不想手工写复杂 HTML/CSS 的人。
 
-## 🚀 快速开始
+## 使用示例
 
-### 作为 CodeBuddy Skill 使用
-
-将本项目作为 Skill 导入 CodeBuddy，之后对 AI 说：
-
-- "写一篇文章"
-- "生成 HTML 报告"
-- "做一个 PDF 文档"
-- "KM 文章排版"
-
-AI 会自动使用本 Skill 的模板和组件生成精美排版的 HTML。
-
-### 手动使用
-
-1. 复制 `assets/template.html` 作为起点
-2. 参考 `references/components.md` 挑选需要的组件
-3. 浏览器打开 HTML 预览效果
-4. 打印为 PDF（记得勾选「背景图形」）
-
-### Puppeteer 自动导出
+手动使用：
 
 ```bash
-# 安装依赖
-npm install puppeteer
-
-# 转换
-node scripts/html2pdf.js input.html output.pdf
-
-# 自定义参数
-node scripts/html2pdf.js input.html output.pdf --margin 15 --format A4
+cp assets/template.html article.html
 ```
 
-## 🎨 色彩体系
+编辑 `article.html` 后，用 Chrome 打开并打印为 PDF。打印时建议：
 
-| 角色 | 色值 | 用途 |
-|------|------|------|
-| 🔵 蓝色 | `#3b7dd8` | 知识 / 理论 / 第一步 |
-| 🟠 橙色 | `#e8913a` | 品牌强调 / 核心观点 |
-| 🟢 绿色 | `#2a9d6e` | 实践 / 结果 / 正面数据 |
-| 🟣 紫色 | `#7c5cbf` | 扩展 / 高级能力 |
-| 🔴 红色 | `#d94f3b` | 对比中的旧方式 / 痛点 |
+```text
+纸张: A4
+背景图形: 开启
+页眉页脚: 关闭
+```
 
-## 📋 PDF 导出检查清单
+批量导出：
 
-- [x] 浏览器打印时勾选「背景图形」
-- [x] 纸张设为 A4
-- [x] 取消页眉页脚
-- [x] 检查 flex 布局在 PDF 宽度下正常
-- [x] 图片使用 base64 或本地路径
-- [x] 重要内容添加 `page-break-inside: avoid`
+```bash
+npm install puppeteer
+node scripts/html2pdf.js article.html article.pdf --margin 15 --format A4
+```
 
-## 📝 License
+## 快速开始
+
+安装为 Codex Skill：
+
+```bash
+git clone https://github.com/hankchn/html-to-pdf.git
+mkdir -p ~/.codex/skills/html-to-pdf
+cp -R html-to-pdf/{SKILL.md,assets,references,scripts} ~/.codex/skills/html-to-pdf/
+```
+
+重新打开 Codex 会话后，可以直接说：
+
+```text
+使用 html-to-pdf，帮我把这篇文章排成适合导出 PDF 的 HTML。
+```
+
+## 常见用法
+
+- 生成一篇可粘贴到 KM 的富文本文章。
+- 把研究报告改成带重点卡片、对比表和流程块的 HTML。
+- 将 HTML 文件导出为 A4 PDF。
+- 按 `references/components.md` 复制组件，手动拼装自己的页面。
+
+## 当前限制
+
+- KM 兼容优先，所以要求使用内联样式，不适合复杂前端交互。
+- PDF 效果依赖浏览器打印设置，尤其是“背景图形”选项。
+- 图片建议使用本地路径或 base64，外链图片在导出时可能失败。
+- 这个 Skill 负责 HTML/PDF 排版，不负责内容事实核查。
+
+## 安全与隐私说明
+
+- 不要把包含内部资料、客户信息或未脱敏数据的 HTML/PDF 提交到公开仓库。
+- 不要在 HTML 中写入 token、Cookie、API key 或个人凭证。
+- 本仓库不需要任何服务端密钥。
+
+## 技术实现
+
+- `assets/template.html` 提供基础页面骨架。
+- `references/components.md` 保存可复制组件。
+- `references/color-system.md` 定义颜色和文本层级。
+- `scripts/html2pdf.js` 使用 Puppeteer 将 HTML 导出为 PDF。
+
+## Roadmap
+
+- 增加更多业务报告组件。
+- 增加示例 HTML 和 PDF 输出样张。
+- 补充不同 KM 编辑器的兼容性说明。
+
+## License
 
 [MIT](./LICENSE)
 
@@ -89,7 +100,7 @@ node scripts/html2pdf.js input.html output.pdf --margin 15 --format A4
   <tr>
     <td align="center">
       <a href="https://github.com/hankchn">
-        <img src="https://github.com/hankchn.png" width="64" height="64" style="border-radius:50%;" alt="hankchn"/>
+        <img src="https://github.com/hankchn.png" width="64" height="64" style="border-radius:50%;" alt="hankchn" />
         <br />
         <sub><b>hankchn</b></sub>
       </a>
@@ -97,13 +108,13 @@ node scripts/html2pdf.js input.html output.pdf --margin 15 --format A4
       <sub>Hank Yang</sub>
     </td>
     <td align="center">
-      <a href="https://claude.ai">
-        <img src="https://avatars.githubusercontent.com/u/76263028?s=200" width="64" height="64" style="border-radius:50%;" alt="Claude"/>
+      <a href="https://openai.com/codex">
+        <img src="https://github.com/openai.png" width="64" height="64" style="border-radius:50%;" alt="Codex" />
         <br />
-        <sub><b>Claude</b></sub>
+        <sub><b>Codex</b></sub>
       </a>
       <br />
-      <sub>Anthropic AI</sub>
+      <sub>OpenAI Codex</sub>
     </td>
   </tr>
 </table>
